@@ -28,7 +28,7 @@ export function BrandMark({ variant = "dark", className }: BrandMarkProps) {
         height={64}
         priority
         className={cn(
-          "h-12 w-auto object-contain",
+          "h-16 w-auto object-contain",
           variant === "light" && "brightness-0 invert"
         )}
       />

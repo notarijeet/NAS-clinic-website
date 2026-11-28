@@ -53,7 +53,7 @@ const MODES = [
   {
     id: "in-clinic",
     label: "In-Clinic Visit",
-    detail: "R.S. Puram, Coimbatore",
+    detail: CLINIC_CONFIG.location.shortAddress,
     icon: MapPin,
   },
   {
@@ -351,6 +351,18 @@ export function BookingFlow() {
           })}
         </div>
       </fieldset>
+
+      {/* In-clinic hours info banner — shown when in-clinic mode is active */}
+      {values.mode === "in-clinic" && (
+        <div className="rounded-xl border border-[var(--color-border-hairline)] bg-[var(--color-clinical-blue)]/20 p-4 text-[13px] text-[var(--color-navy)]">
+          <span className="font-semibold">In-clinic hours:</span>{" "}
+          {CLINIC_CONFIG.hours.weekdaysDisplay} &middot;{" "}
+          {CLINIC_CONFIG.hours.sundayDisplay}
+          <span className="ml-1 italic text-[var(--color-muted)]">
+            ({CLINIC_CONFIG.hours.note})
+          </span>
+        </div>
+      )}
 
       {/* Step 3: Patient Details */}
       <div className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8">

@@ -146,7 +146,12 @@ export function Footer() {
                   aria-hidden="true"
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-clinical-blue)]"
                 />
-                <span>{CLINIC_CONFIG.location.fullAddress}</span>
+                <div>
+                  <span>{CLINIC_CONFIG.location.fullAddress}</span>
+                  <span className="mt-0.5 block text-white/55">
+                    {CLINIC_CONFIG.location.landmark}
+                  </span>
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <Phone
@@ -176,7 +181,13 @@ export function Footer() {
                 <p className="font-[family-name:var(--font-manrope)] font-semibold text-[var(--color-clinical-blue)]">
                   {CLINIC_CONFIG.location.consultationModes}
                 </p>
-                <p className="mt-1 text-white/65">{CLINIC_CONFIG.hours.note}</p>
+                <div className="mt-2 space-y-1 text-white/65">
+                  <p>{CLINIC_CONFIG.hours.weekdaysDisplay}</p>
+                  <p>{CLINIC_CONFIG.hours.sundayDisplay}</p>
+                  <p className="mt-1.5 italic opacity-75">
+                    {CLINIC_CONFIG.hours.note}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -7,8 +7,6 @@ import {
   Calendar,
   MapPin,
   MessageCircle,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { useRef } from "react";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
@@ -120,60 +118,32 @@ export function HeroSection() {
             </AnimatedReveal>
           </div>
 
-          {/* Right Editorial Imagery Column */}
+          {/* Right Editorial Imagery Column — Doctor Mockup */}
           <div className="relative lg:col-span-5">
             <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 1.5} yOffset={22}>
-              <div className="relative mx-auto max-w-[480px] lg:max-w-none">
+              <div className="relative mx-auto max-w-[460px] lg:max-w-none">
+                {/* Soft teal glow behind the figure */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] rounded-[40%_40%_0_0] bg-[var(--color-clinical-blue)]/60 blur-3xl"
+                />
+
                 <motion.div
                   style={prefersReducedMotion ? undefined : { y: imageY }}
-                  className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)] shadow-[var(--shadow-whisper)]"
+                  className="relative w-full"
                 >
                   <Image
-                    src="/images/hero-clinic-placeholder.svg"
-                    alt="Placeholder for NAS Homoeopathy & Aesthetic Clinic sanctuary photograph in R.S. Puram, Coimbatore"
-                    fill
+                    src="/images/dr-alfia-mockup.png"
+                    alt={`${CLINIC_CONFIG.doctor.name} — ${CLINIC_CONFIG.doctor.role} at NAS Homoeopathy & Aesthetic Clinic, Coimbatore`}
+                    width={780}
+                    height={960}
                     priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                    data-placeholder="true"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-navy-deep)]/20 via-transparent to-transparent"
+                    sizes="(max-width: 1024px) 90vw, 42vw"
+                    className="relative z-10 w-full drop-shadow-[0_24px_48px_rgba(10,37,64,0.14)]"
                   />
                 </motion.div>
 
-                {/* Micro-Detail Card 1 */}
-                <div className="absolute -right-3 -top-5 hidden max-w-[215px] rounded-xl border border-[var(--color-border-hairline)] bg-white/95 p-4 shadow-[var(--shadow-whisper)] backdrop-blur-md sm:block lg:-right-5">
-                  <div className="mb-1.5 flex items-center gap-2">
-                    <ShieldCheck
-                      aria-hidden="true"
-                      className="h-4 w-4 text-[var(--color-teal)]"
-                    />
-                    <span className="font-[family-name:var(--font-manrope)] text-[12px] font-bold text-[var(--color-navy)]">
-                      Doctor-Led
-                    </span>
-                  </div>
-                  <p className="text-[12px] leading-snug text-[var(--color-muted)]">
-                    Every protocol individually formulated by{" "}
-                    {CLINIC_CONFIG.doctor.name}.
-                  </p>
-                </div>
 
-                {/* Micro-Detail Card 2 */}
-                <div className="absolute -bottom-6 -left-3 max-w-[240px] rounded-xl border border-[var(--color-border-hairline)] bg-white/95 p-4 shadow-[var(--shadow-whisper)] backdrop-blur-md sm:-left-6">
-                  <div className="mb-1.5 flex items-center gap-2.5">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-clinical-blue)] text-[var(--color-teal-dark)]">
-                      <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-                    </div>
-                    <span className="font-[family-name:var(--font-manrope)] text-[12px] font-bold text-[var(--color-navy)]">
-                      Botanical Precision
-                    </span>
-                  </div>
-                  <p className="text-[12px] leading-snug text-[var(--color-muted)]">
-                    Classical homoeopathy paired with modern clinical aesthetics.
-                  </p>
-                </div>
               </div>
             </AnimatedReveal>
           </div>

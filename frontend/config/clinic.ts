@@ -24,13 +24,29 @@ export const CLINIC_CONFIG = {
     city: "Coimbatore",
     state: "Tamil Nadu",
     country: "India",
+    pincode: "641002",
     shortAddress: "R.S. Puram, Coimbatore",
-    fullAddress: "R.S. Puram, Coimbatore, Tamil Nadu, India",
+    fullAddress:
+      "First Floor, 124-A, Sir Shanmugam Road, R.S. Puram, Coimbatore, Tamil Nadu \u2013 641002",
+    landmark: "Opposite Red Cherry",
     consultationModes: "In-Clinic & Online Consultations",
   },
   hours: {
-    // Placeholder until final clinic timings are confirmed by client
-    note: "Timings to be confirmed by clinic",
+    // ⚠️ PENDING FINAL CLIENT CONFIRMATION
+    weekdays: {
+      days: "Monday \u2013 Saturday",
+      slots: [
+        { from: "10:00 AM", to: "2:00 PM" },
+        { from: "5:00 PM", to: "9:00 PM" },
+      ],
+    },
+    sunday: {
+      days: "Sunday",
+      slots: [{ from: "10:30 AM", to: "2:00 PM" }],
+    },
+    weekdaysDisplay: "Mon\u2013Sat: 10:00 AM \u2013 2:00 PM & 5:00 PM \u2013 9:00 PM",
+    sundayDisplay: "Sunday: 10:30 AM \u2013 2:00 PM",
+    note: "Timings pending final client confirmation.",
   },
   getWhatsAppUrl: (message?: string) => {
     const base = `https://wa.me/${CLINIC_CONFIG.contact.whatsappNumber}`;

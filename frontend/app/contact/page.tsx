@@ -101,6 +101,9 @@ export default function ContactPage() {
                     <p className="text-[15px] text-[var(--color-charcoal)]">
                       {CLINIC_CONFIG.location.fullAddress}
                     </p>
+                    <p className="text-[13px] text-[var(--color-muted)]">
+                      {CLINIC_CONFIG.location.landmark}
+                    </p>
                   </div>
                 </div>
 
@@ -113,7 +116,13 @@ export default function ContactPage() {
                     <span className="block font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
                       Clinic Hours
                     </span>
-                    <p className="text-[14px] text-[var(--color-muted)]">
+                    <p className="text-[15px] text-[var(--color-charcoal)]">
+                      {CLINIC_CONFIG.hours.weekdaysDisplay}
+                    </p>
+                    <p className="text-[15px] text-[var(--color-charcoal)]">
+                      {CLINIC_CONFIG.hours.sundayDisplay}
+                    </p>
+                    <p className="mt-1 text-[13px] italic text-[var(--color-muted)]">
                       {CLINIC_CONFIG.hours.note}
                     </p>
                   </div>
