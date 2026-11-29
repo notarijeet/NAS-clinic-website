@@ -76,11 +76,6 @@ export function ServicesSection() {
               <span className="italic font-normal">Every You.</span>
             </EditorialHeading>
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-[var(--color-muted)]">
-            A bespoke synthesis of classical constitutional healing and
-            evidence-grounded aesthetic sciences tailored for lasting
-            restoration.
-          </p>
         </div>
 
         {/* Treatment Cards */}

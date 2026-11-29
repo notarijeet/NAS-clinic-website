@@ -49,15 +49,10 @@ export function FAQSection() {
           {/* Left — Contact Prompt */}
           <div className="flex flex-col justify-start lg:col-span-5">
             <SectionLabel className="mb-3">Clarity &amp; Support</SectionLabel>
-            <EditorialHeading as="h2" id="faq-heading" className="mb-4">
+            <EditorialHeading as="h2" id="faq-heading" className="mb-8">
               We&apos;re Here <br />
               <span className="italic font-normal">to Help.</span>
             </EditorialHeading>
-            <p className="mb-8 text-[16px] leading-relaxed text-[var(--color-muted)]">
-              Have questions regarding our integrative homoeopathy protocols,
-              dermatological therapies, or booking virtual sessions? Our
-              clinical care coordinators are available.
-            </p>
 
             <div className="space-y-4">
               <a

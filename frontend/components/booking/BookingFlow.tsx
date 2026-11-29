@@ -6,9 +6,13 @@ import {
   AlertCircle,
   CalendarCheck,
   CheckCircle2,
+  Flower2,
+  Leaf,
   MapPin,
   Sparkles,
+  Star,
   Video,
+  Wind,
 } from "lucide-react";
 import { DateStripPicker } from "@/components/booking/DateStripPicker";
 import { DoctorCard } from "@/components/booking/DoctorCard";
@@ -30,32 +34,47 @@ const SERVICES = [
   {
     id: "homoeopathy",
     title: "Classical Homoeopathy",
-    description:
-      "Constitutional case-taking for chronic skin, immunity & systemic care.",
+    description: "Constitutional case-taking for chronic skin, immunity & systemic care.",
+    icon: Leaf,
+    accent: "from-teal-50 to-cyan-50",
+    iconColor: "text-teal-700",
+    iconBg: "bg-teal-100",
   },
   {
     id: "skin-aesthetics",
     title: "Skin & Aesthetics",
-    description:
-      "Dermoscopic assessment, HydraFacial MD, peels & scar remodeling.",
+    description: "Dermoscopic assessment, HydraFacial MD, peels & scar remodeling.",
+    icon: Flower2,
+    accent: "from-rose-50 to-pink-50",
+    iconColor: "text-rose-700",
+    iconBg: "bg-rose-100",
   },
   {
     id: "hair-care",
     title: "Hair & Scalp Care",
-    description:
-      "Trichology diagnostics & targeted scalp restoration protocols.",
+    description: "Trichology diagnostics & targeted scalp restoration protocols.",
+    icon: Wind,
+    accent: "from-amber-50 to-yellow-50",
+    iconColor: "text-amber-700",
+    iconBg: "bg-amber-100",
   },
   {
     id: "wellness",
     title: "Women's Wellness",
-    description:
-      "Thyroid, PCOS, hormonal balance & restorative nutrition care.",
+    description: "Thyroid, PCOS, hormonal balance & restorative nutrition care.",
+    icon: Star,
+    accent: "from-violet-50 to-purple-50",
+    iconColor: "text-violet-700",
+    iconBg: "bg-violet-100",
   },
   {
     id: "online",
     title: "Online Consultation",
-    description:
-      "Comprehensive video consultation with Dr. Alfia from anywhere.",
+    description: "Comprehensive video consultation with Dr. Alfia from anywhere.",
+    icon: Video,
+    accent: "from-sky-50 to-blue-50",
+    iconColor: "text-sky-700",
+    iconBg: "bg-sky-100",
   },
 ];
 
@@ -342,24 +361,34 @@ export function BookingFlow() {
     >
       {/* Step 1: Service Selection */}
       <fieldset className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8 shadow-sm">
-        <legend className="mb-1 px-2 font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--color-teal-dark)]">
-          Step 1 · Select Consultation Type &amp; Mode
-        </legend>
-        <p className="mb-6 text-[14px] text-[var(--color-muted)]">
-          Choose the area you would like to consult Dr. Alfia for.
-        </p>
+        {/* Step header */}
+        <div className="mb-6 flex items-center gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-teal)] text-white text-[13px] font-bold shadow-sm shadow-[var(--color-teal)]/30">
+            1
+          </div>
+          <div>
+            <legend className="font-[family-name:var(--font-playfair)] text-[18px] font-semibold text-[var(--color-navy)]">
+              Consultation Type & Mode
+            </legend>
+            <p className="text-[13px] text-[var(--color-muted)]">
+              Choose the area you would like to consult Dr. Alfia for.
+            </p>
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Service cards */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => {
             const isSelected = values.service === service.id;
+            const Icon = service.icon;
             return (
               <label
                 key={service.id}
                 className={cn(
-                  "flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all duration-200",
+                  "relative flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition-all duration-200",
                   isSelected
-                    ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm scale-[1.01]"
-                    : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/50"
+                    ? "border-[var(--color-teal)] bg-gradient-to-br shadow-md shadow-[var(--color-teal)]/10 " + service.accent
+                    : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/40 hover:shadow-sm"
                 )}
               >
                 <input
@@ -376,12 +405,23 @@ export function BookingFlow() {
                   }
                   className="sr-only"
                 />
-                <span className="mb-1.5 font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-navy)]">
-                  {service.title}
-                </span>
-                <span className="text-[12px] leading-relaxed text-[var(--color-muted)]">
-                  {service.description}
-                </span>
+                {/* Selected check */}
+                {isSelected && (
+                  <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-teal)] text-white shadow">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  </span>
+                )}
+                <div className={cn("flex h-9 w-9 items-center justify-center rounded-xl", service.iconBg, service.iconColor)}>
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </div>
+                <div>
+                  <span className="block font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-navy)]">
+                    {service.title}
+                  </span>
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-[var(--color-muted)]">
+                    {service.description}
+                  </span>
+                </div>
               </label>
             );
           })}
@@ -389,20 +429,20 @@ export function BookingFlow() {
 
         {/* Mode Selector */}
         <div className="mt-6 pt-6 border-t border-[var(--color-border-hairline)]">
-          <p className="mb-3 font-[family-name:var(--font-manrope)] text-[13px] font-bold text-[var(--color-navy)]">
-            Consultation Mode
+          <p className="mb-3 font-[family-name:var(--font-manrope)] text-[13px] font-semibold uppercase tracking-widest text-[var(--color-muted)]">
+            How would you like to visit?
           </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {MODES.map((mode) => {
               const isSelected = values.mode === mode.id;
               return (
                 <label
                   key={mode.id}
                   className={cn(
-                    "flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-all duration-200",
+                    "flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-all duration-200",
                     isSelected
-                      ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm"
-                      : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/50"
+                      ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/20 shadow-md shadow-[var(--color-teal)]/10"
+                      : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/40 hover:shadow-sm"
                   )}
                 >
                   <input
@@ -415,10 +455,15 @@ export function BookingFlow() {
                     }
                     className="sr-only"
                   />
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--color-teal-dark)] shadow-sm">
+                  <div className={cn(
+                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm transition-colors duration-200",
+                    isSelected
+                      ? "bg-[var(--color-teal)] text-white shadow-[var(--color-teal)]/30"
+                      : "bg-white text-[var(--color-teal-dark)]"
+                  )}>
                     <mode.icon aria-hidden="true" className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <span className="block font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-navy)]">
                       {mode.label}
                     </span>
@@ -426,6 +471,9 @@ export function BookingFlow() {
                       {mode.detail}
                     </span>
                   </div>
+                  {isSelected && (
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--color-teal)]" />
+                  )}
                 </label>
               );
             })}

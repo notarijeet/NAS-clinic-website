@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
-import { AppointmentCTA } from "@/components/sections/AppointmentCTA";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -68,8 +67,6 @@ export default function BlogsPage() {
           </div>
         </Container>
       </section>
-
-      <AppointmentCTA />
     </>
   );
 }

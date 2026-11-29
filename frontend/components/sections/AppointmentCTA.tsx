@@ -33,7 +33,7 @@ export function AppointmentCTA() {
             <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay}>
               <h2
                 id="cta-heading"
-                className="mb-6 font-[family-name:var(--font-playfair)] text-[32px] font-normal leading-tight tracking-tight text-white sm:text-[40px] lg:text-[50px]"
+                className="mb-10 font-[family-name:var(--font-playfair)] text-[32px] font-normal leading-tight tracking-tight text-white sm:text-[40px] lg:text-[50px]"
               >
                 Your Journey to{" "}
                 <span className="italic font-normal text-[var(--color-clinical-blue)]">
@@ -44,14 +44,6 @@ export function AppointmentCTA() {
             </AnimatedReveal>
 
             <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 2}>
-              <p className="mx-auto mb-10 max-w-2xl text-[17px] leading-relaxed text-white/75">
-                Experience physician-guided care that honours your body&apos;s
-                intrinsic intelligence. Schedule your consultation at our
-                Coimbatore sanctuary or connect online.
-              </p>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 3}>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <PrimaryButton
                   href="/book-appointment"

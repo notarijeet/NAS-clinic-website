@@ -190,18 +190,6 @@ export default function DoctorPage() {
                   ))}
                 </div>
               </AnimatedReveal>
-
-              {/* Quote Block */}
-              <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 5}>
-                <blockquote className="rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-navy)] p-7 text-white">
-                  <p className="mb-2 font-[family-name:var(--font-playfair)] text-[20px] italic leading-relaxed">
-                    &ldquo;Healing begins in silence and mindful listening.&rdquo;
-                  </p>
-                  <footer className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-clinical-blue)]">
-                    — {CLINIC_CONFIG.doctor.name}
-                  </footer>
-                </blockquote>
-              </AnimatedReveal>
             </div>
           </div>
         </Container>

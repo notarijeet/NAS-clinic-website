@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AppointmentCTA } from "@/components/sections/AppointmentCTA";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
 import { EditorialHeading } from "@/components/ui/EditorialHeading";
@@ -90,8 +89,6 @@ export default async function BlogDetailPage({
           </div>
         </Container>
       </article>
-
-      <AppointmentCTA />
     </>
   );
 }

@@ -82,16 +82,6 @@ export function AboutSection() {
                   </p>
                 </div>
               </div>
-
-              {/* Doctor Quote Card */}
-              <div className="absolute -bottom-6 -right-3 hidden max-w-[260px] rounded-xl border border-[var(--color-border-hairline)] bg-[var(--color-navy)] p-5 shadow-[var(--shadow-whisper)] sm:-right-5 sm:block">
-                <p className="mb-2 font-[family-name:var(--font-playfair)] text-[16px] italic leading-snug text-white">
-                  &ldquo;Healing begins in silence and mindful listening.&rdquo;
-                </p>
-                <span className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-clinical-blue)]">
-                  — Dr. Alfia
-                </span>
-              </div>
             </AnimatedReveal>
           </div>
         </div>
