@@ -1,156 +1,109 @@
+"use client";
+
 import Image from "next/image";
-import { Stethoscope, Sparkles } from "lucide-react";
-import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
-import { PrimaryButton, SecondaryButton } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { EditorialHeading } from "@/components/ui/EditorialHeading";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Calendar } from "lucide-react";
+import { PrimaryButton } from "@/components/ui/Button";
 import { CLINIC_CONFIG } from "@/config/clinic";
-import { THEME_CONFIG } from "@/config/theme";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const SPECIALTIES = [
-  {
-    icon: Stethoscope,
-    title: "Constitutional Homoeopathy",
-    description: "Uncovering subtle metabolic roots of chronic symptoms.",
-  },
-  {
-    icon: Sparkles,
-    title: "Advanced Clinical Cosmetology",
-    description: "Non-invasive aesthetic interventions with zero downtime.",
-  },
-];
-
-const BOOKING_URL = CLINIC_CONFIG.getWhatsAppUrl(
-  "Hello, I would like to book a consultation with Dr. Alfia at NAS Clinic."
-);
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function DoctorSection() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const reveal = (delay = 0, y = 18, duration = 0.55) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: { duration, delay, ease: EASE },
+        };
+
   return (
     <section
       aria-labelledby="doctor-heading"
-      className="w-full bg-[var(--color-surface-low)] py-20"
+      className="w-full overflow-x-clip bg-[var(--color-surface-ivory)] py-16 sm:py-20 lg:py-28"
     >
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Doctor Portrait */}
-          <div className="relative lg:col-span-5">
-            <AnimatedReveal yOffset={22}>
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-gradient-to-b from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/40">
+      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[42fr_58fr] md:gap-12 lg:grid-cols-[40fr_60fr] lg:gap-16">
+          {/* Portrait Column (40% on desktop) */}
+          <div className="mx-auto w-full max-w-[340px] md:max-w-none">
+            <motion.div {...reveal(0, 22, 0.65)} className="relative">
+              {/* Arch-shaped container with sage-green background */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-[24px] bg-[#DCE5DF]">
                 <Image
                   src="/images/dr-alfia-portrait.webp"
                   alt={`${CLINIC_CONFIG.doctor.name} — ${CLINIC_CONFIG.doctor.role} at ${CLINIC_CONFIG.brand.name}`}
                   fill
                   loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-navy-deep)]/20 via-transparent to-transparent"
+                  sizes="(max-width: 767px) 340px, (max-width: 1023px) 42vw, 480px"
+                  className="object-cover object-top"
                 />
               </div>
-
-              {/* Credential Badge */}
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-[var(--color-border-hairline)] bg-white/95 p-4 backdrop-blur-md shadow-[var(--shadow-whisper)]">
-                <div>
-                  <span className="block font-[family-name:var(--font-manrope)] text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-teal-dark)]">
-                    Registered Practitioner
-                  </span>
-                  <span className="block text-[13px] text-[var(--color-muted)]">
-                    BHMS · PGDCC · C.Derm.
-                  </span>
-                </div>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-clinical-blue)] text-[var(--color-teal-dark)]">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                    <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-              </div>
-            </AnimatedReveal>
+            </motion.div>
           </div>
 
-          {/* Biography */}
-          <div className="flex flex-col justify-center lg:col-span-7">
-            <AnimatedReveal>
-              <SectionLabel className="mb-3">Meet Your Doctor</SectionLabel>
-            </AnimatedReveal>
+          {/* Editorial Content Column (60% on desktop) */}
+          <div className="flex flex-col items-center text-center md:items-start md:text-left lg:pl-4">
+            <motion.span
+              {...reveal(0.05, 12, 0.45)}
+              className="mb-4 inline-flex items-center gap-2 font-[family-name:var(--font-manrope)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-teal-dark)]"
+            >
+              MEET YOUR DOCTOR
+            </motion.span>
 
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay}>
-              <EditorialHeading as="h2" id="doctor-heading" className="mb-3">
-                Care That Begins With{" "}
-                <span className="italic font-normal">Understanding.</span>
-              </EditorialHeading>
-            </AnimatedReveal>
+            <motion.h2
+              id="doctor-heading"
+              {...reveal(0.12, 16, 0.55)}
+              className="mb-5 font-[family-name:var(--font-playfair)] text-[clamp(2rem,4vw,3.35rem)] font-normal leading-[1.12] tracking-tight text-[var(--color-navy-deep)]"
+            >
+              Care That Begins With{" "}
+              <span className="italic font-normal text-[var(--color-teal)]">
+                Understanding.
+              </span>
+            </motion.h2>
 
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 2}>
-              <div className="mb-2 flex items-center gap-3">
-                <span className="font-[family-name:var(--font-playfair)] text-[22px] font-medium text-[var(--color-navy)]">
-                  {CLINIC_CONFIG.doctor.name}
-                </span>
-                <span
+            <motion.p
+              {...reveal(0.2, 14, 0.5)}
+              className="mb-9 font-[family-name:var(--font-manrope)] text-[clamp(0.95rem,1.4vw,1.0625rem)] font-medium tracking-[0.01em] text-[var(--color-muted)]"
+            >
+              <span className="font-semibold text-[var(--color-navy)]">
+                {CLINIC_CONFIG.doctor.name}
+              </span>{" "}
+              — {CLINIC_CONFIG.doctor.credentials}
+            </motion.p>
+
+            <motion.div
+              {...reveal(0.28, 14, 0.5)}
+              className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row sm:gap-6"
+            >
+              <PrimaryButton
+                href="/book-appointment"
+                size="lg"
+                rightIcon={<Calendar aria-hidden="true" className="h-4 w-4" />}
+                className="min-h-[44px] w-full justify-between transition-transform duration-300 hover:-translate-y-0.5 sm:w-auto"
+              >
+                Book a Consultation
+              </PrimaryButton>
+
+              <Link
+                href="/doctor"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 py-2 font-[family-name:var(--font-manrope)] text-[14px] font-semibold tracking-[0.02em] text-[var(--color-navy)] transition-all duration-300 hover:-translate-y-0.5 hover:text-[var(--color-teal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-teal)]"
+              >
+                <span>Meet Dr. Alfia</span>
+                <ArrowUpRight
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--color-outline)]"
+                  className="h-4 w-4 text-[var(--color-teal)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-                <span className="font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-teal-dark)]">
-                  {CLINIC_CONFIG.doctor.credentials}
-                </span>
-              </div>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 3}>
-              <div className="mb-7 mt-5 space-y-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
-                <p>
-                  &ldquo;True clinical healing does not begin with a prescription
-                  or a laser protocol — it begins with listening. Every patient
-                  arrives with a unique physiological constitution, environmental
-                  history, and emotional blueprint.&rdquo;
-                </p>
-                <p>
-                  Holding dual postgraduate mastery in Clinical Cosmetology &amp;
-                  Dermatology alongside classical Homoeopathic medicine, Dr. Alfia
-                  uniquely resolves complex dermatological and metabolic concerns
-                  from both the cellular and root-constitutional dimension.
-                </p>
-              </div>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 4}>
-              <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {SPECIALTIES.map((spec) => (
-                  <div
-                    key={spec.title}
-                    className="flex items-start gap-3 rounded-xl border border-[var(--color-border-hairline)] bg-white p-4"
-                  >
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-clinical-blue)] text-[var(--color-teal-dark)]">
-                      <spec.icon aria-hidden="true" className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <span className="block font-[family-name:var(--font-manrope)] text-[13px] font-semibold text-[var(--color-navy)]">
-                        {spec.title}
-                      </span>
-                      <span className="text-[13px] text-[var(--color-muted)]">
-                        {spec.description}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 5}>
-              <div className="flex flex-wrap items-center gap-4">
-                <PrimaryButton href="/doctor" size="md">
-                  Meet Dr. Alfia
-                </PrimaryButton>
-                <SecondaryButton href={BOOKING_URL} external size="md">
-                  Book a Consultation
-                </SecondaryButton>
-              </div>
-            </AnimatedReveal>
+              </Link>
+            </motion.div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

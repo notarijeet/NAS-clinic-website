@@ -8,7 +8,6 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WellnessSection } from "@/components/sections/WellnessSection";
-import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import type { Metadata } from "next";
 import { CLINIC_CONFIG } from "@/config/clinic";
 
@@ -25,7 +24,6 @@ export default function HomePage() {
       <AboutSection />
       <ServicesSection />
       <DoctorSection />
-      <WhyChooseUsSection />
       <WellnessSection />
       <ProductsSection />
       <GallerySection />

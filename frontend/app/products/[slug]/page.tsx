@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { AppointmentCTA } from "@/components/sections/AppointmentCTA";
@@ -56,14 +57,25 @@ export default async function ProductDetailPage({
       <section className="w-full bg-white py-16 sm:py-20">
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Image Placeholder */}
+            {/* Product Image */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)]">
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/25">
-                  <p className="p-8 text-center font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                    {product.name} Photo Placeholder
-                  </p>
-                </div>
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/25">
+                {product.imageSrc ? (
+                  <Image
+                    src={product.imageSrc}
+                    alt={product.imageAlt ?? product.name}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-contain p-6"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <p className="p-8 text-center font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
+                      {product.name} Photo Placeholder
+                    </p>
+                  </div>
+                )}
                 <span className="absolute left-4 top-4 rounded bg-white/95 px-3 py-1 font-[family-name:var(--font-manrope)] text-[11px] font-bold text-[var(--color-navy)]">
                   {product.badge}
                 </span>

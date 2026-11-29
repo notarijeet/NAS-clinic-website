@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
 import { AppointmentCTA } from "@/components/sections/AppointmentCTA";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -54,12 +55,23 @@ export default function ProductsPage() {
                 delay={index * THEME_CONFIG.motion.staggerDelay}
               >
                 <article className="group flex h-full flex-col rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] p-4 transition-shadow duration-300 hover:shadow-[var(--shadow-whisper)]">
-                  <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-[var(--color-surface-container)]">
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/25 transition-transform duration-500 group-hover:scale-105">
-                      <p className="p-4 text-center font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                        Product Photo Placeholder
-                      </p>
-                    </div>
+                  <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/25">
+                    {product.imageSrc ? (
+                      <Image
+                        src={product.imageSrc}
+                        alt={product.imageAlt ?? product.name}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 22vw"
+                        className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                        <p className="p-4 text-center font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
+                          Product Photo Placeholder
+                        </p>
+                      </div>
+                    )}
                     <span className="absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 font-[family-name:var(--font-manrope)] text-[11px] font-bold text-[var(--color-navy)]">
                       {product.badge}
                     </span>

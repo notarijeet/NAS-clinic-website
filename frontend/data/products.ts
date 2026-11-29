@@ -7,6 +7,8 @@ export interface ProductEntry {
   usage: string;
   keyFocus: string[];
   href: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export const PRODUCTS_DATA: ProductEntry[] = [
@@ -25,6 +27,8 @@ export const PRODUCTS_DATA: ProductEntry[] = [
       "Suitable for sensitive skin types",
     ],
     href: "/products/restorative-barrier-cream",
+    imageSrc: "/images/products/restorative-barrier-cream.webp",
+    imageAlt: "AL Beauty Honey Lip Balm Skincare — Restorative Barrier Cream",
   },
   {
     slug: "clarifying-botanical-serum",
@@ -57,6 +61,9 @@ export const PRODUCTS_DATA: ProductEntry[] = [
       "Complements internal hair-care treatment",
     ],
     href: "/products/nourishing-scalp-elixir",
+    imageSrc: "/images/products/nourishing-scalp-elixir.webp",
+    imageAlt:
+      "AL Beauty Nourishing Scalp Elixir — Anti Dandruff Shampoo with Tea Tree, Witch Hazel, and Rosemary",
   },
   {
     slug: "radiance-antioxidant-essence",
@@ -73,6 +80,9 @@ export const PRODUCTS_DATA: ProductEntry[] = [
       "Lightweight layering under SPF",
     ],
     href: "/products/radiance-antioxidant-essence",
+    imageSrc: "/images/products/radiance-antioxidant-essence.webp",
+    imageAlt:
+      "AL Beauty Skincare Moisturizing Cream — Radiance Antioxidant Essence",
   },
 ];
 
