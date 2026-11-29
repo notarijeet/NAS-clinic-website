@@ -30,6 +30,12 @@ export const CLINIC_CONFIG = {
       "First Floor, 124-A, Sir Shanmugam Road, R.S. Puram, Coimbatore, Tamil Nadu \u2013 641002",
     landmark: "Opposite Red Cherry",
     consultationModes: "In-Clinic & Online Consultations",
+    mapQuery:
+      "124-A, Sir Shanmugam Road, R.S. Puram, Coimbatore, Tamil Nadu 641002",
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=124-A%2C%20Sir%20Shanmugam%20Road%2C%20R.S.%20Puram%2C%20Coimbatore%2C%20Tamil%20Nadu%20641002&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    mapDirectionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=124-A%2C+Sir+Shanmugam+Road%2C+R.S.+Puram%2C+Coimbatore%2C+Tamil+Nadu+641002",
   },
   hours: {
     // ⚠️ PENDING FINAL CLIENT CONFIRMATION

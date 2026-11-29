@@ -1,18 +1,28 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   CalendarCheck,
   CheckCircle2,
   MapPin,
-  MessageCircle,
+  Sparkles,
   Video,
 } from "lucide-react";
+import { DateStripPicker } from "@/components/booking/DateStripPicker";
+import { DoctorCard } from "@/components/booking/DoctorCard";
+import { ReminderToggle } from "@/components/booking/ReminderToggle";
+import { TimeSlotGrid } from "@/components/booking/TimeSlotGrid";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { CLINIC_CONFIG } from "@/config/clinic";
+import {
+  getAvailableSlotsForDate,
+  getTodayIST,
+  getUpcomingDays,
+} from "@/lib/bookingSlots";
 import { cn } from "@/lib/utils";
 import { ApiError, createAppointment } from "@/services";
 
@@ -71,6 +81,8 @@ interface BookingValues {
   phone: string;
   email: string;
   preferredDate: string;
+  preferredTime: string;
+  reminderOptIn: boolean;
   notes: string;
 }
 
@@ -91,13 +103,18 @@ export function BookingFlow() {
   const initialService =
     initialMode === "online" ? "online" : "homoeopathy";
 
+  const upcomingDays = useMemo(() => getUpcomingDays(14), []);
+  const initialDate = upcomingDays[0]?.dateStr ?? getTodayIST();
+
   const [values, setValues] = useState<BookingValues>({
     service: initialService,
     mode: initialMode,
     name: "",
     phone: "",
     email: "",
-    preferredDate: "",
+    preferredDate: initialDate,
+    preferredTime: "",
+    reminderOptIn: true,
     notes: "",
   });
   const [errors, setErrors] = useState<BookingErrors>({});
@@ -105,10 +122,42 @@ export function BookingFlow() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [bookingRef, setBookingRef] = useState<string | null>(null);
 
+  // Available slots dynamically computed for selected date
+  const availableSlots = useMemo(() => {
+    return getAvailableSlotsForDate(values.preferredDate);
+  }, [values.preferredDate]);
+
+  function handleDateChange(newDate: string) {
+    setValues((prev) => {
+      // Check if current slot is available in the new date
+      const slots = getAvailableSlotsForDate(newDate);
+      const isStillAvailable = slots.some(
+        (s) => s.label === prev.preferredTime && s.available
+      );
+      return {
+        ...prev,
+        preferredDate: newDate,
+        preferredTime: isStillAvailable ? prev.preferredTime : "",
+      };
+    });
+    setErrors((prev) => ({ ...prev, preferredDate: undefined }));
+  }
+
+  function handleSlotChange(slotLabel: string) {
+    setValues((prev) => ({ ...prev, preferredTime: slotLabel }));
+    setErrors((prev) => ({ ...prev, preferredTime: undefined }));
+  }
+
   function validate(data: BookingValues): BookingErrors {
     const nextErrors: BookingErrors = {};
     if (!data.service) {
       nextErrors.service = "Please select a consultation service.";
+    }
+    if (!data.preferredDate) {
+      nextErrors.preferredDate = "Please select an appointment date.";
+    }
+    if (!data.preferredTime) {
+      nextErrors.preferredTime = "Please select an available time slot.";
     }
     if (!data.name.trim()) {
       nextErrors.name = "Please enter the patient's full name.";
@@ -118,9 +167,6 @@ export function BookingFlow() {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       nextErrors.email = "Please enter a valid email address.";
-    }
-    if (!data.preferredDate) {
-      nextErrors.preferredDate = "Please select a preferred date.";
     }
     return nextErrors;
   }
@@ -146,6 +192,8 @@ export function BookingFlow() {
         phone: normalisePhoneDigits(values.phone),
         email: values.email.trim().toLowerCase(),
         preferredDate: values.preferredDate,
+        preferredTime: values.preferredTime,
+        reminderOptIn: values.reminderOptIn,
         notes: values.notes.trim(),
       });
       setBookingRef(response.data.bookingReference);
@@ -165,69 +213,105 @@ export function BookingFlow() {
 
   if (bookingRef) {
     const whatsappConfirmUrl = CLINIC_CONFIG.getWhatsAppUrl(
-      `Hello NAS Clinic, I submitted an appointment request.\nReference: ${bookingRef}\nService: ${selectedServiceLabel}\nMode: ${values.mode === "online" ? "Online Consultation" : "In-Clinic (R.S. Puram)"}\nPreferred Date: ${values.preferredDate}\nName: ${values.name.trim()}`
+      `Hello NAS Clinic, I booked an appointment.\nReference: ${bookingRef}\nDoctor: ${CLINIC_CONFIG.doctor.name}\nService: ${selectedServiceLabel}\nMode: ${values.mode === "online" ? "Online Consultation" : "In-Clinic (R.S. Puram)"}\nDate: ${values.preferredDate}\nSlot: ${values.preferredTime}\nPatient: ${values.name.trim()}`
     );
 
     return (
       <div
         role="status"
-        className="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-emerald-50 p-8 sm:p-10"
+        className="mx-auto max-w-2xl rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-10 shadow-lg shadow-emerald-950/5"
       >
-        <div className="mb-4 flex items-center gap-3 text-emerald-900">
-          <CheckCircle2 aria-hidden="true" className="h-7 w-7 text-emerald-700" />
-          <h2 className="font-[family-name:var(--font-playfair)] text-[28px] font-normal">
-            Appointment Request Received
-          </h2>
+        <div className="mb-6 flex items-center gap-3.5 text-emerald-900">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+            <CheckCircle2 aria-hidden="true" className="h-7 w-7" />
+          </div>
+          <div>
+            <h2 className="font-[family-name:var(--font-playfair)] text-[26px] font-semibold text-emerald-950">
+              Appointment Confirmed
+            </h2>
+            <p className="text-[13px] text-emerald-800">
+              Your consultation with {CLINIC_CONFIG.doctor.name} is scheduled.
+            </p>
+          </div>
         </div>
 
-        <p className="mb-6 text-[15px] leading-relaxed text-emerald-900">
-          Thank you, <span className="font-semibold">{values.name.trim()}</span>.
-          Our clinic team will confirm your exact slot shortly.
-        </p>
-
-        <div className="mb-6 space-y-2 rounded-xl border border-emerald-200 bg-white p-5 text-[14px] text-[var(--color-charcoal)]">
-          <p>
-            <span className="font-semibold text-[var(--color-navy)]">
-              Booking Reference:
-            </span>{" "}
-            <span className="font-mono font-bold text-[var(--color-teal-dark)]">
+        {/* Appointment Summary Box */}
+        <div className="mb-6 space-y-3 rounded-2xl border border-emerald-200/80 bg-white p-6 text-[14px] shadow-sm">
+          <div className="flex items-center justify-between border-b border-[var(--color-border-hairline)] pb-3">
+            <span className="text-[13px] font-medium text-[var(--color-muted)]">
+              Booking Reference
+            </span>
+            <span className="font-mono text-[16px] font-bold tracking-wider text-[var(--color-teal-dark)]">
               {bookingRef}
             </span>
-          </p>
-          <p>
-            <span className="font-semibold text-[var(--color-navy)]">
-              Service:
-            </span>{" "}
-            {selectedServiceLabel}
-          </p>
-          <p>
-            <span className="font-semibold text-[var(--color-navy)]">
-              Consultation Mode:
-            </span>{" "}
-            {values.mode === "online"
-              ? "Online Video Consultation"
-              : "In-Clinic (R.S. Puram, Coimbatore)"}
-          </p>
-          <p>
-            <span className="font-semibold text-[var(--color-navy)]">
-              Preferred Date:
-            </span>{" "}
-            {values.preferredDate}
-          </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <span className="block text-[12px] uppercase tracking-wider text-[var(--color-muted)]">
+                Consultation Service
+              </span>
+              <span className="font-semibold text-[var(--color-navy)]">
+                {selectedServiceLabel}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[12px] uppercase tracking-wider text-[var(--color-muted)]">
+                Consultation Mode
+              </span>
+              <span className="font-semibold text-[var(--color-navy)]">
+                {values.mode === "online"
+                  ? "Online Video Call"
+                  : "In-Clinic Visit (R.S. Puram)"}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[12px] uppercase tracking-wider text-[var(--color-muted)]">
+                Appointment Date
+              </span>
+              <span className="font-semibold text-[var(--color-navy)]">
+                {values.preferredDate}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[12px] uppercase tracking-wider text-[var(--color-muted)]">
+                Time Slot
+              </span>
+              <span className="inline-block rounded-lg bg-[var(--color-clinical-blue)] px-2.5 py-0.5 font-bold text-[var(--color-teal-dark)]">
+                {values.preferredTime}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Floating Toast Badge matching mockup */}
+        <div className="mb-8 flex items-center gap-3.5 rounded-2xl border border-emerald-300/80 bg-white p-4 shadow-md shadow-emerald-900/5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="font-[family-name:var(--font-manrope)] text-[14px] font-bold text-[var(--color-navy)]">
+              Slot Reserved Successfully
+            </p>
+            <p className="text-[12px] text-[var(--color-muted)]">
+              {values.preferredDate} &middot; {values.preferredTime}
+              {values.reminderOptIn && " (WhatsApp reminder enabled)"}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <PrimaryButton
             href={whatsappConfirmUrl}
             external
-            size="md"
-            leftIcon={<MessageCircle aria-hidden="true" className="h-4 w-4" />}
+            size="lg"
+            leftIcon={<WhatsAppIcon className="h-4 w-4 fill-current text-white" />}
           >
-            Confirm via WhatsApp
+            Confirm on WhatsApp
           </PrimaryButton>
           <SecondaryButton
             type="button"
-            size="md"
+            size="lg"
             onClick={() => {
               setBookingRef(null);
               setValues({
@@ -236,7 +320,9 @@ export function BookingFlow() {
                 name: "",
                 phone: "",
                 email: "",
-                preferredDate: "",
+                preferredDate: initialDate,
+                preferredTime: "",
+                reminderOptIn: true,
                 notes: "",
               });
             }}
@@ -249,11 +335,15 @@ export function BookingFlow() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mx-auto max-w-4xl space-y-10">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="mx-auto max-w-4xl space-y-10"
+    >
       {/* Step 1: Service Selection */}
-      <fieldset className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8">
+      <fieldset className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8 shadow-sm">
         <legend className="mb-1 px-2 font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--color-teal-dark)]">
-          Step 1 · Select Consultation Type
+          Step 1 · Select Consultation Type &amp; Mode
         </legend>
         <p className="mb-6 text-[14px] text-[var(--color-muted)]">
           Choose the area you would like to consult Dr. Alfia for.
@@ -266,9 +356,9 @@ export function BookingFlow() {
               <label
                 key={service.id}
                 className={cn(
-                  "flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all",
+                  "flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all duration-200",
                   isSelected
-                    ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm"
+                    ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm scale-[1.01]"
                     : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/50"
                 )}
               >
@@ -296,81 +386,98 @@ export function BookingFlow() {
             );
           })}
         </div>
-        {errors.service && (
-          <p role="alert" className="mt-3 text-[13px] text-red-600">
-            {errors.service}
+
+        {/* Mode Selector */}
+        <div className="mt-6 pt-6 border-t border-[var(--color-border-hairline)]">
+          <p className="mb-3 font-[family-name:var(--font-manrope)] text-[13px] font-bold text-[var(--color-navy)]">
+            Consultation Mode
           </p>
-        )}
-      </fieldset>
-
-      {/* Step 2: Consultation Mode */}
-      <fieldset className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8">
-        <legend className="mb-1 px-2 font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--color-teal-dark)]">
-          Step 2 · Choose Consultation Mode
-        </legend>
-        <p className="mb-6 text-[14px] text-[var(--color-muted)]">
-          Visit our R.S. Puram sanctuary in person or consult online via video.
-        </p>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {MODES.map((mode) => {
-            const isSelected = values.mode === mode.id;
-            return (
-              <label
-                key={mode.id}
-                className={cn(
-                  "flex cursor-pointer items-center gap-4 rounded-xl border p-5 transition-all",
-                  isSelected
-                    ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm"
-                    : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/50"
-                )}
-              >
-                <input
-                  type="radio"
-                  name="mode"
-                  value={mode.id}
-                  checked={isSelected}
-                  onChange={() =>
-                    setValues((prev) => ({ ...prev, mode: mode.id }))
-                  }
-                  className="sr-only"
-                />
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--color-teal-dark)]">
-                  <mode.icon aria-hidden="true" className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="block font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-navy)]">
-                    {mode.label}
-                  </span>
-                  <span className="text-[12px] text-[var(--color-muted)]">
-                    {mode.detail}
-                  </span>
-                </div>
-              </label>
-            );
-          })}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {MODES.map((mode) => {
+              const isSelected = values.mode === mode.id;
+              return (
+                <label
+                  key={mode.id}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-all duration-200",
+                    isSelected
+                      ? "border-[var(--color-teal)] bg-[var(--color-clinical-blue)]/30 shadow-sm"
+                      : "border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] hover:border-[var(--color-teal)]/50"
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="mode"
+                    value={mode.id}
+                    checked={isSelected}
+                    onChange={() =>
+                      setValues((prev) => ({ ...prev, mode: mode.id }))
+                    }
+                    className="sr-only"
+                  />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--color-teal-dark)] shadow-sm">
+                    <mode.icon aria-hidden="true" className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="block font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-navy)]">
+                      {mode.label}
+                    </span>
+                    <span className="text-[12px] text-[var(--color-muted)]">
+                      {mode.detail}
+                    </span>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
         </div>
       </fieldset>
 
-      {/* In-clinic hours info banner — shown when in-clinic mode is active */}
-      {values.mode === "in-clinic" && (
-        <div className="rounded-xl border border-[var(--color-border-hairline)] bg-[var(--color-clinical-blue)]/20 p-4 text-[13px] text-[var(--color-navy)]">
-          <span className="font-semibold">In-clinic hours:</span>{" "}
-          {CLINIC_CONFIG.hours.weekdaysDisplay} &middot;{" "}
-          {CLINIC_CONFIG.hours.sundayDisplay}
-          <span className="ml-1 italic text-[var(--color-muted)]">
-            ({CLINIC_CONFIG.hours.note})
-          </span>
+      {/* Step 2: Date & Slot Booking (Mockup inspired design) */}
+      <section className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <p className="mb-1 font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--color-teal-dark)]">
+            Step 2 · Select Date &amp; Time Slot
+          </p>
+          <p className="text-[14px] text-[var(--color-muted)]">
+            Choose your preferred consultation slot with Dr. Alfia.
+          </p>
         </div>
-      )}
+
+        {/* Doctor Summary Card */}
+        <DoctorCard mode={values.mode} />
+
+        {/* Date Strip Picker */}
+        <DateStripPicker
+          days={upcomingDays}
+          selectedDate={values.preferredDate}
+          onSelectDate={handleDateChange}
+        />
+
+        {/* Available Time Slots Grid */}
+        <TimeSlotGrid
+          slots={availableSlots}
+          selectedSlot={values.preferredTime}
+          onSelectSlot={handleSlotChange}
+          error={errors.preferredTime}
+        />
+
+        {/* Reminder Opt-In Toggle */}
+        <ReminderToggle
+          checked={values.reminderOptIn}
+          onChange={(checked) =>
+            setValues((prev) => ({ ...prev, reminderOptIn: checked }))
+          }
+        />
+      </section>
 
       {/* Step 3: Patient Details */}
-      <div className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6 sm:p-8 shadow-sm">
         <p className="mb-1 font-[family-name:var(--font-manrope)] text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--color-teal-dark)]">
           Step 3 · Patient Details
         </p>
         <p className="mb-6 text-[14px] text-[var(--color-muted)]">
-          Provide your contact information so our team can confirm your slot.
+          Provide your contact details so our reception can confirm your slot.
         </p>
 
         {submitError && (
@@ -386,7 +493,7 @@ export function BookingFlow() {
               <p>{submitError}</p>
               <a
                 href={CLINIC_CONFIG.getWhatsAppUrl(
-                  `Hello NAS Clinic, I would like to book ${selectedServiceLabel} (${values.mode}) on ${values.preferredDate || "an upcoming date"}. Name: ${values.name.trim()}`
+                  `Hello NAS Clinic, I would like to book ${selectedServiceLabel} (${values.mode}) on ${values.preferredDate} at ${values.preferredTime || "an available slot"}. Name: ${values.name.trim()}`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -425,38 +532,25 @@ export function BookingFlow() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <FormField
-              id="booking-email"
-              label="Email Address"
-              type="email"
-              required
-              placeholder="you@example.com"
-              value={values.email}
-              onChange={(e) =>
-                setValues((prev) => ({ ...prev, email: e.target.value }))
-              }
-              error={errors.email}
-            />
-            <FormField
-              id="booking-date"
-              label="Preferred Date"
-              type="date"
-              required
-              value={values.preferredDate}
-              onChange={(e) =>
-                setValues((prev) => ({ ...prev, preferredDate: e.target.value }))
-              }
-              error={errors.preferredDate}
-            />
-          </div>
+          <FormField
+            id="booking-email"
+            label="Email Address"
+            type="email"
+            required
+            placeholder="you@example.com"
+            value={values.email}
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, email: e.target.value }))
+            }
+            error={errors.email}
+          />
 
           <FormField
             id="booking-notes"
             as="textarea"
-            label="Primary Concern or Notes (Optional)"
+            label="Primary Concern or Medical History (Optional)"
             rows={3}
-            placeholder="Briefly share your main concern or preferred time of day..."
+            placeholder="Briefly describe your symptoms or specific goals for this consultation..."
             value={values.notes}
             onChange={(e) =>
               setValues((prev) => ({ ...prev, notes: e.target.value }))
@@ -465,16 +559,29 @@ export function BookingFlow() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-hairline)] pt-6">
-          <p className="text-[13px] text-[var(--color-muted)]">
-            No advance payment required to request a slot.
-          </p>
+          <div className="flex items-center gap-2 text-[13px] text-[var(--color-muted)]">
+            <Sparkles className="h-4 w-4 text-[var(--color-teal)]" />
+            <span>
+              {values.preferredDate && values.preferredTime ? (
+                <span>
+                  Booking for:{" "}
+                  <strong className="text-[var(--color-navy)]">
+                    {values.preferredDate} at {values.preferredTime}
+                  </strong>
+                </span>
+              ) : (
+                "Please select your date & slot above."
+              )}
+            </span>
+          </div>
+
           <PrimaryButton
             type="submit"
             size="lg"
             disabled={isSubmitting}
             rightIcon={<CalendarCheck aria-hidden="true" className="h-4 w-4" />}
           >
-            {isSubmitting ? "Submitting..." : "Request Appointment"}
+            {isSubmitting ? "Confirming..." : "Confirm Booking"}
           </PrimaryButton>
         </div>
       </div>

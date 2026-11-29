@@ -1,26 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowDown,
-  Calendar,
-  MapPin,
-  MessageCircle,
-} from "lucide-react";
-import { useRef } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
-import { PrimaryButton, SecondaryButton } from "@/components/ui/Button";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { SecondaryButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EditorialHeading } from "@/components/ui/EditorialHeading";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import { THEME_CONFIG } from "@/config/theme";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-const BOOKING_WHATSAPP_URL = CLINIC_CONFIG.getWhatsAppUrl(
-  "Hello, I would like to book a consultation at NAS Homoeopathy & Aesthetic Clinic."
-);
 
 const ENQUIRY_WHATSAPP_URL = CLINIC_CONFIG.getWhatsAppUrl(
   "Hello NAS Clinic, I have a question about your treatments and consultations."
@@ -37,6 +27,43 @@ export function HeroSection() {
 
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
+  const rawMouseX = useMotionValue(0);
+  const rawMouseY = useMotionValue(0);
+  const portraitX = useSpring(rawMouseX, { stiffness: 120, damping: 24 });
+  const portraitY = useSpring(rawMouseY, { stiffness: 120, damping: 24 });
+  const glowX = useTransform(portraitX, (v) => -v * 0.7);
+  const glowY = useTransform(portraitY, (v) => -v * 0.7);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const desktopQuery = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    if (!desktopQuery.matches) return;
+
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    function handleMouseMove(e: MouseEvent) {
+      if (!sectionEl) return;
+      const rect = sectionEl.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      rawMouseX.set(nx * 10);
+      rawMouseY.set(ny * 8);
+    }
+
+    function handleMouseLeave() {
+      rawMouseX.set(0);
+      rawMouseY.set(0);
+    }
+
+    sectionEl.addEventListener("mousemove", handleMouseMove, { passive: true });
+    sectionEl.addEventListener("mouseleave", handleMouseLeave);
+    return () => {
+      sectionEl.removeEventListener("mousemove", handleMouseMove);
+      sectionEl.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [prefersReducedMotion, rawMouseX, rawMouseY]);
+
   return (
     <section
       ref={sectionRef}
@@ -47,13 +74,7 @@ export function HeroSection() {
         <div className="grid min-h-[calc(86vh-80px)] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="flex flex-col justify-center lg:col-span-7 lg:pr-8">
-            <AnimatedReveal delay={0}>
-              <SectionLabel withDot className="mb-6">
-                Personalised Care. Holistic Wellness.
-              </SectionLabel>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay}>
+            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay} inView={false}>
               <EditorialHeading
                 as="h1"
                 size="hero"
@@ -70,32 +91,24 @@ export function HeroSection() {
               </EditorialHeading>
             </AnimatedReveal>
 
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 2}>
+            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 2} inView={false}>
               <p className="mb-8 max-w-xl text-[17px] leading-[1.65] text-[var(--color-muted)] sm:text-[18px]">
                 Discover personalised homoeopathy consultations, modern aesthetic
                 treatments and holistic wellness care at NAS Clinic.
               </p>
             </AnimatedReveal>
 
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 3}>
-              <div className="mb-9 flex flex-wrap items-center gap-4">
-                <PrimaryButton
-                  href={BOOKING_WHATSAPP_URL}
-                  external
-                  size="lg"
-                  rightIcon={<Calendar aria-hidden="true" className="h-4 w-4" />}
-                >
-                  Book Your Consultation
-                </PrimaryButton>
-
+            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 3} inView={false}>
+              <div className="flex flex-wrap items-center gap-4">
                 <SecondaryButton
                   href={ENQUIRY_WHATSAPP_URL}
                   external
                   size="lg"
                   leftIcon={
-                    <MessageCircle
+                    <WhatsAppIcon
                       aria-hidden="true"
-                      className="h-4 w-4 text-[var(--color-teal)]"
+                      gradient
+                      className="h-5 w-5"
                     />
                   }
                 >
@@ -103,61 +116,86 @@ export function HeroSection() {
                 </SecondaryButton>
               </div>
             </AnimatedReveal>
-
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 4}>
-              <div className="inline-flex max-w-fit items-center gap-2.5 rounded-xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] px-4 py-2.5">
-                <MapPin
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--color-teal)]"
-                />
-                <span className="text-[13px] font-medium text-[var(--color-muted)]">
-                  {CLINIC_CONFIG.location.shortAddress} ·{" "}
-                  {CLINIC_CONFIG.location.consultationModes}
-                </span>
-              </div>
-            </AnimatedReveal>
           </div>
 
           {/* Right Editorial Imagery Column — Doctor Mockup */}
           <div className="relative lg:col-span-5">
-            <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 1.5} yOffset={22}>
+            <AnimatedReveal
+              delay={THEME_CONFIG.motion.staggerDelay * 1.5}
+              yOffset={22}
+              inView={false}
+            >
               <div className="relative mx-auto max-w-[460px] lg:max-w-none">
-                {/* Soft teal glow behind the figure */}
-                <div
+                {/* Soft teal glow behind the figure with ambient breathing pulse */}
+                <motion.div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] rounded-[40%_40%_0_0] bg-[var(--color-clinical-blue)]/60 blur-3xl"
+                  style={prefersReducedMotion ? undefined : { x: glowX, y: glowY }}
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] rounded-[40%_40%_0_0] bg-gradient-to-t from-[var(--color-clinical-blue)]/80 to-[var(--color-teal)]/25 blur-3xl will-change-transform"
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          scale: [1, 1.08, 1],
+                          opacity: [0.55, 0.8, 0.55],
+                        }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          duration: 6,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }
+                  }
                 />
 
                 <motion.div
-                  style={prefersReducedMotion ? undefined : { y: imageY }}
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { x: portraitX, y: imageY }
+                  }
                   className="relative w-full"
                 >
-                  <Image
-                    src="/images/dr-alfia-mockup.png"
-                    alt={`${CLINIC_CONFIG.doctor.name} — ${CLINIC_CONFIG.doctor.role} at NAS Homoeopathy & Aesthetic Clinic, Coimbatore`}
-                    width={780}
-                    height={960}
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 42vw"
-                    className="relative z-10 w-full drop-shadow-[0_24px_48px_rgba(10,37,64,0.14)]"
-                  />
+                  <motion.div
+                    style={prefersReducedMotion ? undefined : { y: portraitY }}
+                  >
+                    <motion.div
+                      animate={
+                        prefersReducedMotion
+                          ? undefined
+                          : {
+                              y: [0, -6, 0],
+                            }
+                      }
+                      transition={
+                        prefersReducedMotion
+                          ? undefined
+                          : {
+                              duration: 5,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }
+                      }
+                    >
+                      <Image
+                        src="/images/dr-alfia-mockup.png"
+                        alt={`${CLINIC_CONFIG.doctor.name} — ${CLINIC_CONFIG.doctor.role} at NAS Homoeopathy & Aesthetic Clinic, Coimbatore`}
+                        width={780}
+                        height={960}
+                        priority
+                        sizes="(max-width: 1024px) 90vw, 42vw"
+                        className="relative z-10 w-full drop-shadow-[0_24px_48px_rgba(10,37,64,0.14)]"
+                      />
+                    </motion.div>
+                  </motion.div>
                 </motion.div>
 
 
               </div>
             </AnimatedReveal>
           </div>
-        </div>
-
-        {/* Subtle Scroll Indicator */}
-        <div className="mt-12 flex items-center justify-center gap-2 text-[var(--color-muted)]/75 lg:mt-10">
-          <ArrowDown
-            aria-hidden="true"
-            className="h-4 w-4 motion-safe:animate-bounce"
-          />
-          <span className="font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-[0.16em]">
-            Scroll to explore
-          </span>
         </div>
       </Container>
     </section>

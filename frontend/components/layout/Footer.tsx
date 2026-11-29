@@ -1,217 +1,90 @@
-import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { BrandMark } from "@/components/layout/BrandMark";
-import { Container } from "@/components/ui/Container";
-import { CLINIC_CONFIG } from "@/config/clinic";
+"use client";
+
+import { Leaf, Sparkles } from "lucide-react";
+import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
 import {
-  FOOTER_LEGAL_LINKS,
+  FooterBackground,
+  FooterTopWave,
+} from "@/components/layout/footer/FooterBackground";
+import { FooterBottomBar } from "@/components/layout/footer/FooterBottomBar";
+import { FooterBrand } from "@/components/layout/footer/FooterBrand";
+import { FooterContact } from "@/components/layout/footer/FooterContact";
+import { FooterLinkGroup } from "@/components/layout/footer/FooterLinkGroup";
+import { Container } from "@/components/ui/Container";
+import {
   FOOTER_TREATMENT_LINKS,
   FOOTER_WELLNESS_LINKS,
 } from "@/config/navigation";
 
-const CURRENT_YEAR = 2025;
-
 export function Footer() {
-  const currentYear = CURRENT_YEAR;
-
   return (
-    <footer className="w-full bg-[var(--color-navy)] pb-7 pt-16 text-white">
-      <Container>
-        <div className="grid grid-cols-1 gap-y-12 pb-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
-          {/* Brand & Doctor Summary */}
-          <div className="flex flex-col items-start lg:col-span-4 lg:pr-8">
-            <BrandMark variant="light" className="mb-4" />
-            <p className="mb-5 font-[family-name:var(--font-playfair)] text-[19px] italic leading-snug text-[var(--color-clinical-blue)]">
-              {CLINIC_CONFIG.brand.tagline}
-            </p>
+    <footer className="relative w-full overflow-x-clip px-2.5 pb-3 pt-4 sm:px-5 sm:pb-5 sm:pt-6 lg:px-8 lg:pb-6">
+      <div className="mx-auto max-w-[1440px]">
+        {/* Seamless Organic Curved Top Edge */}
+        <FooterTopWave />
 
-            <div className="mb-6 w-full rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="font-[family-name:var(--font-manrope)] text-[14px] font-semibold text-[var(--color-clinical-blue)]">
-                {CLINIC_CONFIG.doctor.name}
-              </p>
-              <p className="mt-0.5 text-[13px] text-white/80">
-                {CLINIC_CONFIG.doctor.credentials}
-              </p>
-              <p className="mt-2 font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-[0.08em] text-white/65">
-                {CLINIC_CONFIG.doctor.role}
-              </p>
+        {/* Main Curved Navy Card */}
+        <div className="relative -mt-px overflow-hidden rounded-b-[28px] border-x border-b border-[rgba(220,239,242,0.16)] bg-[#082642] text-white shadow-[0_24px_64px_rgba(8,38,66,0.22)] md:rounded-b-[48px] xl:rounded-b-[72px]">
+          <FooterBackground />
+
+          <Container className="relative z-10 pb-6 pt-6 sm:pb-8 sm:pt-8 lg:pt-10">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-12 xl:gap-x-8">
+              {/* Column 1: Brand Identity */}
+              <AnimatedReveal
+                delay={0}
+                yOffset={16}
+                amount={0.08}
+                className="xl:col-span-4 xl:pr-4"
+              >
+                <FooterBrand />
+              </AnimatedReveal>
+
+              {/* Columns 2 & 3: Treatments + Wellness & Care (2-col on mobile >=380px, direct grid items on md/xl) */}
+              <div className="grid grid-cols-1 gap-8 min-[380px]:grid-cols-2 md:contents">
+                <AnimatedReveal
+                  delay={0.08}
+                  yOffset={16}
+                  amount={0.08}
+                  className="xl:col-span-2 xl:pt-2"
+                >
+                  <FooterLinkGroup
+                    heading="Treatments"
+                    icon={<Leaf className="h-4 w-4" />}
+                    links={FOOTER_TREATMENT_LINKS}
+                  />
+                </AnimatedReveal>
+
+                <AnimatedReveal
+                  delay={0.14}
+                  yOffset={16}
+                  amount={0.08}
+                  className="xl:col-span-2 xl:pt-2"
+                >
+                  <FooterLinkGroup
+                    heading="Wellness & Care"
+                    icon={<Sparkles className="h-4 w-4" />}
+                    links={FOOTER_WELLNESS_LINKS}
+                  />
+                </AnimatedReveal>
+              </div>
+
+              {/* Column 4: Clinic & Contact + Timings */}
+              <AnimatedReveal
+                delay={0.2}
+                yOffset={16}
+                amount={0.08}
+                className="xl:col-span-4 xl:pt-2"
+              >
+                <FooterContact />
+              </AnimatedReveal>
             </div>
 
-            <div className="flex items-center gap-3">
-              <a
-                href={CLINIC_CONFIG.contact.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Follow ${CLINIC_CONFIG.contact.instagramHandle} on Instagram`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[var(--color-clinical-blue)] transition-colors hover:bg-[var(--color-teal)] hover:text-white"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-              </a>
-              <a
-                href={CLINIC_CONFIG.contact.emailHref}
-                aria-label={`Email ${CLINIC_CONFIG.contact.email}`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[var(--color-clinical-blue)] transition-colors hover:bg-[var(--color-teal)] hover:text-white"
-              >
-                <Mail aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <a
-                href={CLINIC_CONFIG.contact.phoneHref}
-                aria-label={`Call ${CLINIC_CONFIG.contact.phoneDisplay}`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[var(--color-clinical-blue)] transition-colors hover:bg-[var(--color-teal)] hover:text-white"
-              >
-                <Phone aria-hidden="true" className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Treatments Column */}
-          <div className="flex flex-col lg:col-span-2">
-            <h3 className="mb-5 font-[family-name:var(--font-manrope)] text-[16px] font-semibold text-white">
-              Treatments
-            </h3>
-            <ul className="space-y-3 text-[13px] text-white/75">
-              {FOOTER_TREATMENT_LINKS.map((item) => (
-                <li key={item.label}>
-                  {item.isImplemented ? (
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-[var(--color-clinical-blue)]"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      title="Planned for Phase 2"
-                      className="cursor-not-allowed text-white/55"
-                    >
-                      {item.label}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Wellness & Resources Column */}
-          <div className="flex flex-col lg:col-span-2">
-            <h3 className="mb-5 font-[family-name:var(--font-manrope)] text-[16px] font-semibold text-white">
-              Wellness &amp; Care
-            </h3>
-            <ul className="space-y-3 text-[13px] text-white/75">
-              {FOOTER_WELLNESS_LINKS.map((item) => (
-                <li key={item.label}>
-                  {item.isImplemented ? (
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-[var(--color-clinical-blue)]"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      title="Planned for Phase 2"
-                      className="cursor-not-allowed text-white/55"
-                    >
-                      {item.label}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Clinic Contact & Location Column */}
-          <div className="flex flex-col lg:col-span-4">
-            <h3 className="mb-5 font-[family-name:var(--font-manrope)] text-[16px] font-semibold text-white">
-              Clinic &amp; Contact
-            </h3>
-            <div className="space-y-4 text-[13px] text-white/80">
-              <div className="flex items-start gap-3">
-                <MapPin
-                  aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-clinical-blue)]"
-                />
-                <div>
-                  <span>{CLINIC_CONFIG.location.fullAddress}</span>
-                  <span className="mt-0.5 block text-white/55">
-                    {CLINIC_CONFIG.location.landmark}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--color-clinical-blue)]"
-                />
-                <a
-                  href={CLINIC_CONFIG.contact.phoneHref}
-                  className="transition-colors hover:text-white"
-                >
-                  {CLINIC_CONFIG.contact.phoneDisplay}
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--color-clinical-blue)]"
-                />
-                <a
-                  href={CLINIC_CONFIG.contact.emailHref}
-                  className="transition-colors hover:text-white"
-                >
-                  {CLINIC_CONFIG.contact.email}
-                </a>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/5 p-3.5 text-[12px] text-white/75">
-                <p className="font-[family-name:var(--font-manrope)] font-semibold text-[var(--color-clinical-blue)]">
-                  {CLINIC_CONFIG.location.consultationModes}
-                </p>
-                <div className="mt-2 space-y-1 text-white/65">
-                  <p>{CLINIC_CONFIG.hours.weekdaysDisplay}</p>
-                  <p>{CLINIC_CONFIG.hours.sundayDisplay}</p>
-                  <p className="mt-1.5 italic opacity-75">
-                    {CLINIC_CONFIG.hours.note}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+            <AnimatedReveal delay={0.24} yOffset={10} amount={0.05}>
+              <FooterBottomBar />
+            </AnimatedReveal>
+          </Container>
         </div>
-
-        {/* Bottom Legal Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12px] text-white/65 md:flex-row">
-          <p>
-            © {currentYear} {CLINIC_CONFIG.brand.name}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 font-[family-name:var(--font-manrope)] font-medium">
-            {FOOTER_LEGAL_LINKS.map((item) => (
-              <span
-                key={item.label}
-                aria-disabled="true"
-                title="Planned for Phase 2"
-                className="cursor-not-allowed text-white/55"
-              >
-                {item.label}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Container>
+      </div>
     </footer>
   );
 }

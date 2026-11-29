@@ -129,11 +129,31 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="flex aspect-[16/9] w-full items-center justify-center rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)]">
-                <p className="p-6 text-center font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                  Google Maps Embed Placeholder — R.S. Puram, Coimbatore
-                </p>
+              {/* Interactive Google Map */}
+              <div className="overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)] shadow-sm">
+                <div className="relative aspect-[16/10] w-full">
+                  <iframe
+                    title="NAS Homoeopathy & Aesthetic Clinic Location Map"
+                    src={CLINIC_CONFIG.location.mapEmbedUrl}
+                    className="h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="flex items-center justify-between border-t border-[var(--color-border-hairline)] bg-white px-4 py-3">
+                  <span className="text-[12px] text-[var(--color-muted)]">
+                    Landmark: {CLINIC_CONFIG.location.landmark}
+                  </span>
+                  <a
+                    href={CLINIC_CONFIG.location.mapDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold text-[var(--color-teal)] hover:underline"
+                  >
+                    Open in Google Maps →
+                  </a>
+                </div>
               </div>
             </div>
 

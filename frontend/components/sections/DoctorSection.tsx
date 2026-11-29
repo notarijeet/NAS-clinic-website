@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Stethoscope, Sparkles } from "lucide-react";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Button";
@@ -35,13 +36,15 @@ export function DoctorSection() {
           {/* Doctor Portrait */}
           <div className="relative lg:col-span-5">
             <AnimatedReveal yOffset={22}>
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)]">
-                {/* Placeholder — replace with Dr. Alfia's approved portrait */}
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/30">
-                  <p className="p-8 text-center font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                    Dr. Alfia Portrait Placeholder
-                  </p>
-                </div>
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-gradient-to-b from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/40">
+                <Image
+                  src="/images/dr-alfia-portrait.webp"
+                  alt={`${CLINIC_CONFIG.doctor.name} — ${CLINIC_CONFIG.doctor.role} at ${CLINIC_CONFIG.brand.name}`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-navy-deep)]/20 via-transparent to-transparent"

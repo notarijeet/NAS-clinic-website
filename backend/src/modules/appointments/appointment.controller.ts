@@ -47,6 +47,8 @@ export async function createAppointment(
             service: appointment.service,
             mode: appointment.mode,
             preferredDate: appointment.preferredDate,
+            preferredTime: appointment.preferredTime,
+            reminderOptIn: appointment.reminderOptIn,
             createdAt: appointment.createdAt,
           },
         });
@@ -89,7 +91,7 @@ export async function getAppointmentByReference(
     const appointment = await AppointmentModel.findOne({
       bookingReference: rawReference,
     })
-      .select("bookingReference status service mode preferredDate createdAt -_id")
+      .select("bookingReference status service mode preferredDate preferredTime reminderOptIn createdAt -_id")
       .lean();
 
     if (!appointment) {

@@ -62,10 +62,10 @@ export function ProductsSection() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCTS.map((product, index) => (
             <AnimatedReveal key={product.slug} delay={index * THEME_CONFIG.motion.staggerDelay}>
-              <article className="group flex h-full flex-col rounded-2xl border border-[var(--color-border-hairline)] bg-white p-4 transition-shadow duration-300 hover:shadow-[var(--shadow-whisper)]">
+              <article className="group flex h-full flex-col rounded-2xl border border-[var(--color-border-hairline)] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-teal)]/30 hover:shadow-[0_12px_32px_rgba(8,38,66,0.08)]">
                 {/* Product Image Placeholder */}
                 <div className="relative mb-4 aspect-square w-full overflow-hidden rounded-xl bg-[var(--color-surface-container)]">
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/20 transition-transform duration-500 group-hover:scale-105">
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-warm-beige)] to-[var(--color-clinical-blue)]/20 transition-transform duration-500 ease-out group-hover:scale-105">
                     <p className="p-4 text-center font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
                       Product Photo
                     </p>

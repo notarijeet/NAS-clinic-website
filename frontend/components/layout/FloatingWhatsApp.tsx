@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { CLINIC_CONFIG } from "@/config/clinic";
 
 const WHATSAPP_URL = CLINIC_CONFIG.getWhatsAppUrl(
@@ -25,9 +25,9 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with NAS Clinic on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-teal)] text-white shadow-[var(--shadow-cta)] transition-transform duration-200 hover:scale-105 hover:bg-[var(--color-teal-dark)]"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_4px_20px_rgba(37,211,102,0.45),0_2px_8px_rgba(0,0,0,0.15)] transition-all duration-200 hover:scale-105 hover:shadow-[0_6px_28px_rgba(37,211,102,0.6)]"
       >
-        <MessageCircle aria-hidden="true" className="h-6 w-6" />
+        <WhatsAppIcon aria-hidden="true" gradient className="h-10 w-10" />
       </a>
     </div>
   );

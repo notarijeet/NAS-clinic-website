@@ -11,13 +11,19 @@ interface AnimatedRevealProps {
   delay?: number;
   yOffset?: number;
   className?: string;
+  inView?: boolean;
+  once?: boolean;
+  amount?: number | "some" | "all";
 }
 
 export function AnimatedReveal({
   children,
   delay = 0,
-  yOffset = 18,
+  yOffset = 20,
   className,
+  inView = true,
+  once = true,
+  amount = 0.15,
 }: AnimatedRevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -25,10 +31,20 @@ export function AnimatedReveal({
     return <div className={className}>{children}</div>;
   }
 
+  const animationProps = inView
+    ? {
+        initial: { opacity: 0, y: yOffset },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once, amount },
+      }
+    : {
+        initial: { opacity: 0, y: yOffset },
+        animate: { opacity: 1, y: 0 },
+      };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      animate={{ opacity: 1, y: 0 }}
+      {...animationProps}
       transition={{
         duration: THEME_CONFIG.motion.duration,
         delay,

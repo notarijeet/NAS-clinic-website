@@ -92,6 +92,8 @@ export interface CreateAppointmentPayload {
   phone: string;
   email: string;
   preferredDate: string;
+  preferredTime?: string;
+  reminderOptIn?: boolean;
   notes?: string;
 }
 
@@ -103,6 +105,8 @@ export interface CreateAppointmentResponse {
     service: string;
     mode: "in-clinic" | "online";
     preferredDate: string;
+    preferredTime?: string;
+    reminderOptIn?: boolean;
     createdAt: string;
   };
 }
@@ -150,6 +154,8 @@ export interface AdminAppointmentRecord {
   phone: string;
   email: string;
   preferredDate: string;
+  preferredTime?: string;
+  reminderOptIn?: boolean;
   notes?: string;
   status: AppointmentStatus;
   createdAt: string;

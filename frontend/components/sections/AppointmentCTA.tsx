@@ -1,13 +1,10 @@
-import { Calendar, MessageCircle } from "lucide-react";
 import { AnimatedReveal } from "@/components/animations/AnimatedReveal";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PrimaryButton, SecondaryButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import { THEME_CONFIG } from "@/config/theme";
 
-const BOOKING_URL = CLINIC_CONFIG.getWhatsAppUrl(
-  "Hello, I would like to book a consultation at NAS Homoeopathy & Aesthetic Clinic."
-);
 const WHATSAPP_URL = CLINIC_CONFIG.getWhatsAppUrl(
   "Hello NAS Clinic, I have a question about your treatments."
 );
@@ -56,11 +53,8 @@ export function AppointmentCTA() {
           <AnimatedReveal delay={THEME_CONFIG.motion.staggerDelay * 3}>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <PrimaryButton
-                href={BOOKING_URL}
-                external
+                href="/book-appointment"
                 size="lg"
-                rightIcon={<Calendar aria-hidden="true" className="h-4 w-4" />}
-                className="bg-[var(--color-teal)] hover:bg-[var(--color-teal-dark)] shadow-[0_4px_24px_rgba(15,143,141,0.4)]"
               >
                 Book Your Consultation
               </PrimaryButton>
@@ -70,7 +64,7 @@ export function AppointmentCTA() {
                 external
                 size="lg"
                 leftIcon={
-                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                  <WhatsAppIcon aria-hidden="true" gradient className="h-5 w-5" />
                 }
                 className="border-white/20 bg-white/10 text-white hover:bg-white/20"
               >

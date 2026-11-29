@@ -46,6 +46,13 @@ export const createAppointmentSchema = z.object({
     .refine((val) => val >= getTodayIST(), {
       message: "Preferred date cannot be in the past.",
     }),
+  preferredTime: z
+    .string()
+    .trim()
+    .max(20, "Preferred time must be 20 characters or fewer.")
+    .optional()
+    .default(""),
+  reminderOptIn: z.boolean().optional().default(true),
   notes: z
     .string()
     .trim()

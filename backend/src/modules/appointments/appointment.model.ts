@@ -21,6 +21,8 @@ export interface IAppointment extends Document {
   phone: string;
   email: string;
   preferredDate: string;
+  preferredTime?: string;
+  reminderOptIn?: boolean;
   notes: string;
   status: (typeof APPOINTMENT_STATUSES)[number];
   createdAt: Date;
@@ -41,6 +43,8 @@ const appointmentSchema = new Schema<IAppointment>(
     phone: { type: String, required: true, trim: true },
     email: { type: String, required: true, trim: true, lowercase: true },
     preferredDate: { type: String, required: true, index: true },
+    preferredTime: { type: String, default: "", trim: true },
+    reminderOptIn: { type: Boolean, default: true },
     notes: { type: String, default: "", trim: true, maxlength: 1000 },
     status: {
       type: String,

@@ -11,8 +11,8 @@ const CONTACT_ITEMS = [
   {
     icon: MapPin,
     label: "Address",
-    value: CLINIC_CONFIG.location.fullAddress,
-    href: "https://maps.google.com/?q=RS+Puram+Coimbatore",
+    value: `${CLINIC_CONFIG.location.fullAddress} (${CLINIC_CONFIG.location.landmark})`,
+    href: CLINIC_CONFIG.location.mapDirectionsUrl,
   },
   {
     icon: Phone,
@@ -64,13 +64,19 @@ export function ContactSection() {
                     </div>
                   ))}
 
-                  {/* Hours placeholder */}
-                  <div className="rounded-lg bg-[var(--color-surface-low)] p-4">
-                    <p className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                      Clinic Hours (to be confirmed)
+                  {/* Hours */}
+                  <div className="rounded-xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-low)] p-4 text-[13px]">
+                    <p className="font-[family-name:var(--font-manrope)] text-[11px] font-bold uppercase tracking-wider text-[var(--color-teal-dark)]">
+                      Clinic Consultation Hours
                     </p>
-                    <p className="mt-1.5 text-[13px] text-[var(--color-muted)]">
-                      Monday – Saturday · In-Clinic &amp; Online Consultations
+                    <p className="mt-2 text-[var(--color-navy)] font-medium">
+                      {CLINIC_CONFIG.hours.weekdaysDisplay}
+                    </p>
+                    <p className="text-[var(--color-navy)] font-medium">
+                      {CLINIC_CONFIG.hours.sundayDisplay}
+                    </p>
+                    <p className="mt-1.5 text-[12px] italic text-[var(--color-muted)]">
+                      {CLINIC_CONFIG.hours.note}
                     </p>
                   </div>
                 </div>
@@ -78,7 +84,7 @@ export function ContactSection() {
 
               <div className="mt-8 border-t border-[var(--color-border-hairline)] pt-7">
                 <PrimaryButton
-                  href="https://maps.google.com/?q=RS+Puram+Coimbatore"
+                  href={CLINIC_CONFIG.location.mapDirectionsUrl}
                   external
                   size="md"
                 >
@@ -88,31 +94,25 @@ export function ContactSection() {
             </div>
           </AnimatedReveal>
 
-          {/* Map Placeholder */}
+          {/* Live Google Map */}
           <AnimatedReveal
             delay={THEME_CONFIG.motion.staggerDelay}
             className="lg:col-span-7"
           >
-            <div className="relative min-h-[400px] overflow-hidden rounded-2xl bg-[var(--color-surface-container)] shadow-sm lg:h-full">
-              <div className="flex h-full min-h-[400px] w-full items-center justify-center bg-gradient-to-br from-[var(--color-clinical-blue)]/30 to-[var(--color-warm-beige)]">
-                <div className="text-center">
-                  <MapPin
-                    aria-hidden="true"
-                    className="mx-auto mb-3 h-10 w-10 text-[var(--color-teal)]"
-                  />
-                  <p className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
-                    Google Maps embed placeholder
-                  </p>
-                  <p className="mt-1 text-[13px] text-[var(--color-muted)]">
-                    NAS Clinic · R.S. Puram, Coimbatore
-                  </p>
-                </div>
-              </div>
+            <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-container)] shadow-sm lg:h-full">
+              <iframe
+                title="NAS Homoeopathy & Aesthetic Clinic Location Map"
+                src={CLINIC_CONFIG.location.mapEmbedUrl}
+                className="h-full min-h-[420px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
 
               {/* Map Location Badge */}
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-[var(--color-border-hairline)] bg-white/95 p-4 shadow-[var(--shadow-whisper)] backdrop-blur-md">
+              <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-[var(--color-border-hairline)] bg-white/95 p-4 shadow-[var(--shadow-whisper)] backdrop-blur-md">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-teal)] text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-teal)] text-white">
                     <MapPin aria-hidden="true" className="h-4 w-4" />
                   </div>
                   <div>
@@ -120,17 +120,17 @@ export function ContactSection() {
                       NAS Clinic, R.S. Puram
                     </p>
                     <p className="text-[12px] text-[var(--color-muted)]">
-                      {CLINIC_CONFIG.location.consultationModes}
+                      {CLINIC_CONFIG.location.landmark} · {CLINIC_CONFIG.location.consultationModes}
                     </p>
                   </div>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=RS+Puram+Coimbatore"
+                  href={CLINIC_CONFIG.location.mapDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden font-[family-name:var(--font-manrope)] text-[12px] font-bold text-[var(--color-teal)] hover:underline sm:inline"
+                  className="pointer-events-auto hidden font-[family-name:var(--font-manrope)] text-[12px] font-bold text-[var(--color-teal)] hover:underline sm:inline"
                 >
-                  View Map
+                  View Map →
                 </a>
               </div>
             </div>

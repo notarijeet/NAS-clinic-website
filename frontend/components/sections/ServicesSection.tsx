@@ -87,10 +87,10 @@ export function ServicesSection() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {TREATMENTS.map((treatment, index) => (
             <AnimatedReveal key={treatment.slug} delay={index * THEME_CONFIG.motion.staggerDelay}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-white transition-shadow duration-300 hover:shadow-[var(--shadow-whisper)]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border-hairline)] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-teal)]/30 hover:shadow-[0_12px_32px_rgba(8,38,66,0.08)]">
                 {/* Category Image Placeholder */}
                 <div className="relative h-56 w-full overflow-hidden bg-[var(--color-surface-container)]">
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-clinical-blue)]/40 to-[var(--color-warm-beige)]">
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-clinical-blue)]/40 to-[var(--color-warm-beige)] transition-transform duration-500 ease-out group-hover:scale-105">
                     <p className="p-4 text-center font-[family-name:var(--font-manrope)] text-[11px] font-semibold uppercase tracking-widest text-[var(--color-outline)]">
                       {treatment.category} Photo
                     </p>
